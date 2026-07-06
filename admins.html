@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت ادمین‌ها</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        body {
+            background: #f5f7fb;
+            padding: 16px;
+        }
+        .app {
+            max-width: 600px;
+            margin: 0 auto;
+            padding-bottom: 80px;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e2b5c 0%, #2a3a6e 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+        }
+        .add-btn {
+            background: #ffd700;
+            color: #1e2b5c;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .admin-card {
+            background: white;
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+        }
+        .admin-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .admin-info {
+            flex: 1;
+        }
+        .admin-name {
+            font-weight: 700;
+            color: #1e2b5c;
+        }
+        .admin-email {
+            font-size: 13px;
+            color: #666;
+        }
+        .admin-role {
+            font-size: 11px;
+            background: #f0f2f5;
+            padding: 4px 12px;
+            border-radius: 15px;
+        }
+        .admin-status {
+            font-size: 11px;
+            padding: 4px 12px;
+            border-radius: 15px;
+        }
+        .status-active {
+            background: #e3fcef;
+            color: #0b5e42;
+        }
+        .status-inactive {
+            background: #ffe5e5;
+            color: #ff4444;
+        }
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 16px;
+            border-top: 1px solid #f0f0f0;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 25px 25px 0 0;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #999;
+            font-size: 12px;
+            gap: 4px;
+        }
+        .nav-item.active {
+            color: #667eea;
+        }
+        .nav-item span {
+            font-size: 20px;
+        }
+        .fab {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            cursor: pointer;
+            text-decoration: none;
+            border: 3px solid #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <a href="index.html" class="back-btn">←</a>
+            <h1>👤 مدیریت ادمین‌ها</h1>
+            <button class="add-btn" onclick="alert('افزودن ادمین جدید')">+ جدید</button>
+        </div>
+        
+        <div class="admin-card">
+            <div class="admin-avatar">مد</div>
+            <div class="admin-info">
+                <div class="admin-name">مدیر سیستم</div>
+                <div class="admin-email">admin@amlak.ir</div>
+            </div>
+            <span class="admin-role">مدیر کل</span>
+            <span class="admin-status status-active">فعال</span>
+        </div>
+        
+        <div class="admin-card">
+            <div class="admin-avatar">عا</div>
+            <div class="admin-info">
+                <div class="admin-name">علی احمدی</div>
+                <div class="admin-email">ali@amlak.ir</div>
+            </div>
+            <span class="admin-role">کارشناس</span>
+            <span class="admin-status status-active">فعال</span>
+        </div>
+        
+        <div class="admin-card">
+            <div class="admin-avatar">سا</div>
+            <div class="admin-info">
+                <div class="admin-name">سارا کریمی</div>
+                <div class="admin-email">sara@amlak.ir</div>
+            </div>
+            <span class="admin-role">کارشناس</span>
+            <span class="admin-status status-inactive">غیرفعال</span>
+        </div>
+        
+        <a href="#" class="fab">👤</a>
+        
+        <div class="bottom-nav">
+            <a href="index.html" class="nav-item"><span>🏠</span><span>خانه</span></a>
+            <a href="properties.html" class="nav-item"><span>🏘️</span><span>ملک‌ها</span></a>
+            <a href="customers.html" class="nav-item"><span>👥</span><span>مشتریان</span></a>
+            <a href="reports.html" class="nav-item"><span>📊</span><span>گزارشات</span></a>
+            <a href="settings.html" class="nav-item active"><span>⚙️</span><span>تنظیمات</span></a>
+        </div>
+    </div>
+    <script>
+        const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'http://localhost:5000/api' : '/api';
+    </script>
+</body>
+</html>

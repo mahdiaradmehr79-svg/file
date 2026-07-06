@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>افزودن ملک - کامل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        body {
+            background: #f8faff;
+            padding: 16px;
+        }
+        
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 25px;
+            padding: 24px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .back-btn {
+            font-size: 24px;
+            text-decoration: none;
+            color: #667eea;
+            margin-left: 16px;
+        }
+        
+        h2 {
+            color: #1e2b5c;
+            font-size: 24px;
+        }
+        
+        .form-section {
+            background: #f8faff;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e2b5c;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #444;
+            font-size: 14px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .image-preview-area {
+            margin-top: 12px;
+        }
+        
+        .image-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        
+        .preview-item {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+        
+        .preview-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 3px solid #e0e0e0;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 24px;
+            transition: all 0.3s;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .status-message {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .status-message.success {
+            background: #e3fcef;
+            color: #0b5e42;
+            display: block;
+        }
+        
+        .status-message.error {
+            background: #ffe5e5;
+            color: #ff4444;
+            display: block;
+        }
+        
+        .required-star {
+            color: #ff4444;
+            margin-right: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="header">
+            <a href="properties.html" class="back-btn">←</a>
+            <h2>➕ ثبت ملک جدید</h2>
+        </div>
+        
+        <form id="propertyForm" enctype="multipart/form-data">
+            <div class="form-section">
+                <div class="section-title">
+                    <span>🏠</span> اطلاعات پایه
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label class="form-label">
+                            عنوان ملک <span class="required-star">*</span>
+                        </label>
+                        <input type="text" class="form-control" name="title" required 
+                               placeholder="مثال: ویلای شمال، آپارتمان الهیه">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">💰 قیمت (تومان) <span class="required-star">*</span></label>
+                        <input type="number" class="form-control" name="price" required 
+                               placeholder="مثال: 2500000000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">📐 متراژ <span class="required-star">*</span></label>
+                        <input type="number" class="form-control" name="area" required 
+                               placeholder="متر">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">📍 منطقه <span class="required-star">*</span></label>
+                        <input type="text" class="form-control" name="region" required 
+                               placeholder="مثال: چالوس، الهیه">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">📊 وضعیت</label>
+                        <select class="form-control" name="status">
+                            <option value="available">✅ موجود</option>
+                            <option value="sold">💰 فروخته شد</option>
+                            <option value="negotiation">🤝 در مذاکره</option>
+                            <option value="rented">🔑 رهن/اجاره</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <div class="section-title">
+                    <span>📍</span> آدرس و موقعیت
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label class="form-label">آدرس کامل</label>
+                        <textarea class="form-control" name="address" rows="2" 
+                                  placeholder="استان، شهر، خیابان، کوچه، پلاک..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">پلاک</label>
+                        <input type="text" class="form-control" name="plaque" 
+                               placeholder="مثال: ۱۲۳">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">طبقه</label>
+                        <input type="text" class="form-control" name="floor" 
+                               placeholder="مثال: سوم">
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label class="form-label">🗺️ لینک لوکیشن (گوگل مپ)</label>
+                        <input type="url" class="form-control" name="location_link" 
+                               placeholder="https://maps.app.goo.gl/...">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <div class="section-title">
+                    <span>🏗️</span> مشخصات و امکانات
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">🧱 نوع کفپوش</label>
+                        <input type="text" class="form-control" name="floor_type" 
+                               placeholder="سرامیک، پارکت، موکت">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">🔥 سیستم گرمایشی</label>
+                        <input type="text" class="form-control" name="heating_system" 
+                               placeholder="پکیج، شوفاژ، بخاری">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">❄️ سیستم سرمایشی</label>
+                        <input type="text" class="form-control" name="cooling_system" 
+                               placeholder="اسپلیت، کولر آبی، کولر گازی">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">🚗 پارکینگ</label>
+                        <input type="text" class="form-control" name="parking_type" 
+                               placeholder="دارد/ندارد/تعداد">
+                    </div>
+                </div>
+                
+                <div style="margin-top: 16px;">
+                    <label class="form-label">امکانات اضافه</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="has_package">
+                            <span>🔥 پکیج</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="has_warehouse">
+                            <span>📦 انبار</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="has_parking">
+                            <span>🚗 پارکینگ</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="has_elevator">
+                            <span>🛗 آسانسور</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="has_balcony">
+                            <span>🏞️ بالکن</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="has_roof_garden">
+                            <span>🌿 روف گاردن</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="has_pool">
+                            <span>🏊 استخر</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="has_sauna">
+                            <span>🧖 سونا</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <div class="section-title">
+                    <span>👤</span> اطلاعات مالک
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">نام و نام خانوادگی مالک</label>
+                        <input type="text" class="form-control" name="owner_name" 
+                               placeholder="مثال: علی محمدی">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">تلفن تماس مالک</label>
+                        <input type="tel" class="form-control" name="owner_phone" 
+                               placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <div class="section-title">
+                    <span>📝</span> توضیحات و عکس
+                </div>
+                
+                <div class="form-group full-width">
+                    <label class="form-label">توضیحات کامل</label>
+                    <textarea class="form-control" name="description" rows="4" 
+                              placeholder="توضیحات کامل درباره ملک، امکانات، موقعیت، نزدیکی به مراکز مهم و ..."></textarea>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label class="form-label">🖼️ عکس‌های ملک</label>
+                    <input type="file" class="form-control" name="images" multiple 
+                           accept="image/*" onchange="previewImages(this)">
+                    <div class="image-preview" id="imagePreview"></div>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn-submit" id="submitBtn">
+                ✅ ثبت ملک
+            </button>
+            
+            <div id="statusMessage" class="status-message"></div>
+        </form>
+    </div>
+
+    <script>
+        const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') 
+            ? 'http://localhost:5000/api'
+            : '/api';
+        
+        function previewImages(input) {
+            const preview = document.getElementById('imagePreview');
+            preview.innerHTML = '';
+            
+            if (input.files) {
+                for (let i = 0; i < input.files.length; i++) {
+                    const file = input.files[i];
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        const previewItem = document.createElement('div');
+                        previewItem.className = 'preview-item';
+                        
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        img.className = 'preview-img';
+                        
+                        previewItem.appendChild(img);
+                        preview.appendChild(previewItem);
+                    }
+                    
+                    reader.readAsDataURL(file);
+                }
+            }
+        }
+        
+        document.getElementById('propertyForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const statusMsg = document.getElementById('statusMessage');
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '⏳ در حال ثبت...';
+            statusMsg.className = 'status-message';
+            
+            try {
+                const formData = new FormData(this);
+                
+                const response = await fetch(`${API_URL}/properties`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    statusMsg.className = 'status-message success';
+                    statusMsg.innerHTML = '✅ ملک با موفقیت ثبت شد! در حال انتقال...';
+                    
+                    setTimeout(() => {
+                        window.location.href = 'properties.html';
+                    }, 2000);
+                } else {
+                    throw new Error(result.error || 'خطا در ثبت');
+                }
+                
+            } catch (error) {
+                statusMsg.className = 'status-message error';
+                statusMsg.innerHTML = '❌ خطا در ثبت ملک: ' + error.message;
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '✅ ثبت ملک';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>مشتری جدید | املاک</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        body {
+            background: #f5f7fb;
+            padding: 16px;
+        }
+        
+        .app {
+            max-width: 600px;
+            margin: 0 auto;
+            padding-bottom: 30px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e2b5c 0%, #2a3a6e 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 10px 25px rgba(30, 43, 92, 0.2);
+        }
+        
+        .header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+        }
+        
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .progress-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-number {
+            width: 35px;
+            height: 35px;
+            background: #e0e0e0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-weight: 700;
+            color: #999;
+            border: 2px solid white;
+        }
+        
+        .step-number.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .step-number.completed {
+            background: #28a745;
+            color: white;
+        }
+        
+        .step-label {
+            font-size: 11px;
+            color: #666;
+        }
+        
+        .step-label.active {
+            color: #1e2b5c;
+            font-weight: 700;
+        }
+        
+        .progress-line {
+            position: absolute;
+            top: 17px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e0e0e0;
+            z-index: 1;
+        }
+        
+        .form-container {
+            background: white;
+            border-radius: 30px;
+            padding: 24px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #1e2b5c;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title span {
+            background: #ffd700;
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e2b5c;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .required-star {
+            color: #ff4444;
+            margin-right: 4px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            font-size: 15px;
+            transition: all 0.3s;
+            font-family: 'Vazirmatn';
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-control.error {
+            border-color: #ff4444;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 8px;
+        }
+        
+        .radio-option {
+            flex: 1;
+            position: relative;
+        }
+        
+        .radio-option input {
+            position: absolute;
+            opacity: 0;
+        }
+        
+        .radio-option label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            background: #f8faff;
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .radio-option input:checked + label {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea10, #764ba210);
+        }
+        
+        .radio-option input:checked + label .radio-icon {
+            color: #667eea;
+        }
+        
+        .radio-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: #999;
+        }
+        
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            background: #f8faff;
+            border-radius: 12px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .checkbox-item input {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .price-input {
+            position: relative;
+        }
+        
+        .price-input input {
+            padding-left: 50px;
+        }
+        
+        .price-input::after {
+            content: 'تومان';
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 13px;
+        }
+        
+        .tag-input-area {
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            padding: 8px;
+        }
+        
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .tag {
+            background: #f0f2f5;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .tag-remove {
+            color: #999;
+            cursor: pointer;
+        }
+        
+        .tag-input {
+            border: none;
+            padding: 8px;
+            width: 100%;
+            outline: none;
+        }
+        
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        
+        .btn {
+            padding: 16px;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-radius: 16px;
+            padding: 16px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: #1e2b5c;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 16px;
+            border-top: 1px solid #f0f0f0;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 25px 25px 0 0;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #999;
+            font-size: 12px;
+            gap: 4px;
+        }
+        
+        .nav-item.active {
+            color: #667eea;
+        }
+        
+        .nav-item span {
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <a href="customers.html" class="back-btn">←</a>
+            <h1>👤 مشتری جدید</h1>
+            <div style="width: 40px;"></div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-line"></div>
+            <div class="progress-step">
+                <div class="step-number active">۱</div>
+                <div class="step-label active">اطلاعات شخصی</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-number">۲</div>
+                <div class="step-label">نوع مشتری</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-number">۳</div>
+                <div class="step-label">ترجیحات</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-number">۴</div>
+                <div class="step-label">تایید</div>
+            </div>
+        </div>
+        
+        <div class="form-container">
+            <div class="section-title">
+                <span>📋</span>
+                اطلاعات پایه
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">
+                        نام <span class="required-star">*</span>
+                    </label>
+                    <input type="text" id="firstName" class="form-control" placeholder="مثال: علی">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">
+                        نام خانوادگی <span class="required-star">*</span>
+                    </label>
+                    <input type="text" id="lastName" class="form-control" placeholder="مثال: محمدی">
+                </div>
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">کد ملی</label>
+                    <input type="text" id="nationalId" class="form-control" placeholder="۱۲۳۴۵۶۷۸۹۰">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">تاریخ تولد</label>
+                    <input type="text" id="birthDate" class="form-control" placeholder="۱۳۶۵/۰۴/۱۵">
+                </div>
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">
+                        موبایل <span class="required-star">*</span>
+                    </label>
+                    <input type="tel" id="mobile" class="form-control" placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">تلفن ثابت</label>
+                    <input type="tel" id="landline" class="form-control" placeholder="۰۲۱۵۵۵۵">
+                </div>
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">ایمیل</label>
+                    <input type="email" id="email" class="form-control" placeholder="ali@gmail.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">شغل</label>
+                    <input type="text" id="job" class="form-control" placeholder="مهندس، پزشک، ...">
+                </div>
+            </div>
+            
+            <div class="form-group full-width">
+                <label class="form-label">آدرس</label>
+                <textarea id="address" class="form-control" rows="2" placeholder="استان، شهر، خیابان، کوچه، پلاک ..."></textarea>
+            </div>
+            
+            <div class="section-title" style="margin-top: 20px;">
+                <span>🎯</span>
+                نوع مشتری
+            </div>
+            
+            <div class="radio-group">
+                <div class="radio-option">
+                    <input type="radio" name="customerType" id="buyer" checked>
+                    <label for="buyer">
+                        <span class="radio-icon">💰</span>
+                        <span>خریدار</span>
+                    </label>
+                </div>
+                <div class="radio-option">
+                    <input type="radio" name="customerType" id="seller">
+                    <label for="seller">
+                        <span class="radio-icon">🏠</span>
+                        <span>فروشنده</span>
+                    </label>
+                </div>
+                <div class="radio-option">
+                    <input type="radio" name="customerType" id="both">
+                    <label for="both">
+                        <span class="radio-icon">🤝</span>
+                        <span>هر دو</span>
+                    </label>
+                </div>
+                <div class="radio-option">
+                    <input type="radio" name="customerType" id="tenant">
+                    <label for="tenant">
+                        <span class="radio-icon">🔑</span>
+                        <span>مستاجر</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div id="buyerSection">
+                <div class="section-title" style="margin-top: 20px;">
+                    <span>💰</span>
+                    مشخصات خریدار
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">بودجه (تومان)</label>
+                        <div class="price-input">
+                            <input type="number" id="budget" class="form-control" placeholder="۵۰۰,۰۰۰,۰۰۰">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">مناطق مورد نظر</label>
+                        <input type="text" id="preferredRegions" class="form-control" placeholder="چالوس، الهیه">
+                    </div>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">حداقل متراژ</label>
+                        <input type="number" class="form-control" placeholder="۸۰ متر">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">حداکثر متراژ</label>
+                        <input type="number" class="form-control" placeholder="۱۵۰ متر">
+                    </div>
+                </div>
+                
+                <div class="checkbox-group">
+                    <label class="checkbox-item">
+                        <input type="checkbox"> آسانسور
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox"> پارکینگ
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox"> انبار
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox"> پکیج
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox"> بالکن
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox"> مبله
+                    </label>
+                </div>
+            </div>
+            
+            <div id="sellerSection" style="display: none;">
+                <div class="section-title" style="margin-top: 20px;">
+                    <span>🏠</span>
+                    مشخصات ملک فروشنده
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">نوع ملک</label>
+                    <select class="form-control">
+                        <option>آپارتمان</option>
+                        <option>ویلا</option>
+                        <option>زمین</option>
+                        <option>مغازه</option>
+                        <option>دفتر کار</option>
+                    </select>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">متراژ</label>
+                        <input type="number" class="form-control" placeholder="متر">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">قیمت پیشنهادی</label>
+                        <div class="price-input">
+                            <input type="number" class="form-control" placeholder="تومان">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-title" style="margin-top: 20px;">
+                <span>🏷️</span>
+                برچسب‌ها
+            </div>
+            
+            <div class="tag-input-area">
+                <div class="tags" id="tags"></div>
+                <input type="text" id="tagInput" class="tag-input" placeholder="اضافه کردن برچسب و زدن Enter ...">
+            </div>
+            
+            <div class="form-group full-width" style="margin-top: 20px;">
+                <label class="form-label">یادداشت</label>
+                <textarea id="notes" class="form-control" rows="3" placeholder="توضیحات اضافی درباره مشتری..."></textarea>
+            </div>
+            
+            <div class="info-box">
+                <div class="info-icon">📌</div>
+                <div>
+                    <strong>نکته:</strong> فیلدهای بودجه، مناطق مورد نظر، متراژ و برچسب‌ها فعلاً فقط داخل یادداشت مشتری ذخیره می‌شوند چون دیتابیس فعلی ستون جداگانه‌ای برایشان ندارد.
+                </div>
+            </div>
+
+            <div id="statusMessage" style="margin: 12px 0; font-size: 13px;"></div>
+
+            <div class="btn-group">
+                <button type="button" class="btn btn-secondary" onclick="window.location.href='customers.html'">انصراف</button>
+                <button type="button" class="btn btn-primary" id="saveCustomerBtn" onclick="saveCustomer()">ثبت مشتری</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+            ? 'http://localhost:5000/api'
+            : '/api';
+
+        let tags = [];
+
+        function renderTags() {
+            const container = document.getElementById('tags');
+            container.innerHTML = tags.map((t, i) =>
+                `<span class="tag">${t} <span class="tag-remove" onclick="removeTag(${i})">✕</span></span>`
+            ).join('');
+        }
+
+        function removeTag(index) {
+            tags.splice(index, 1);
+            renderTags();
+        }
+
+        document.getElementById('tagInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && this.value.trim()) {
+                e.preventDefault();
+                tags.push(this.value.trim());
+                this.value = '';
+                renderTags();
+            }
+        });
+
+        document.querySelectorAll('input[name="customerType"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.getElementById('buyerSection').style.display =
+                    (this.id === 'buyer' || this.id === 'both') ? 'block' : 'none';
+                document.getElementById('sellerSection').style.display =
+                    (this.id === 'seller' || this.id === 'both') ? 'block' : 'none';
+            });
+        });
+
+        async function saveCustomer() {
+            const statusMsg = document.getElementById('statusMessage');
+            const btn = document.getElementById('saveCustomerBtn');
+
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const mobile = document.getElementById('mobile').value.trim();
+
+            if (!firstName || !lastName || !mobile) {
+                statusMsg.style.color = '#ff4444';
+                statusMsg.textContent = '❌ نام، نام خانوادگی و موبایل الزامی است';
+                return;
+            }
+
+            const selectedType = document.querySelector('input[name="customerType"]:checked');
+            const type = selectedType ? selectedType.id : 'buyer';
+
+            const extraNotes = [];
+            const budget = document.getElementById('budget').value;
+            const regions = document.getElementById('preferredRegions').value;
+            const job = document.getElementById('job').value;
+            if (job) extraNotes.push(`شغل: ${job}`);
+            if (budget) extraNotes.push(`بودجه: ${Number(budget).toLocaleString()} تومان`);
+            if (regions) extraNotes.push(`مناطق مورد نظر: ${regions}`);
+            if (tags.length) extraNotes.push(`برچسب‌ها: ${tags.join('، ')}`);
+            const userNotes = document.getElementById('notes').value.trim();
+            if (userNotes) extraNotes.push(userNotes);
+
+            const payload = {
+                name: `${firstName} ${lastName}`,
+                phone: mobile,
+                national_id: document.getElementById('nationalId').value.trim(),
+                address: document.getElementById('address').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                type: type,
+                notes: extraNotes.join(' | ')
+            };
+
+            btn.disabled = true;
+            btn.textContent = '⏳ در حال ذخیره...';
+
+            try {
+                const response = await fetch(`${API_URL}/customers`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    statusMsg.style.color = '#0b5e42';
+                    statusMsg.textContent = '✅ مشتری با موفقیت ثبت شد!';
+                    setTimeout(() => window.location.href = 'customers.html', 1000);
+                } else {
+                    throw new Error(result.error || 'خطا در ثبت مشتری');
+                }
+            } catch (error) {
+                statusMsg.style.color = '#ff4444';
+                statusMsg.textContent = '❌ ' + error.message;
+                btn.disabled = false;
+                btn.textContent = 'ثبت مشتری';
+            }
+        }
+    </script>
+</body>
+</html>

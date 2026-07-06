@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>مشتریان | املاک</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        body {
+            background: #f5f7fb;
+            padding: 16px;
+        }
+        
+        .app {
+            max-width: 600px;
+            margin: 0 auto;
+            padding-bottom: 80px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e2b5c 0%, #2a3a6e 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 10px 25px rgba(30, 43, 92, 0.2);
+        }
+        
+        .header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+        }
+        
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1e2b5c;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .search-box {
+            background: white;
+            border-radius: 15px;
+            padding: 4px 16px;
+            display: flex;
+            align-items: center;
+            border: 2px solid #e0e0e0;
+            margin-bottom: 20px;
+        }
+        
+        .search-box input {
+            flex: 1;
+            border: none;
+            padding: 14px 8px;
+            font-size: 15px;
+            background: transparent;
+            outline: none;
+        }
+        
+        .search-box span {
+            color: #667eea;
+            font-size: 20px;
+        }
+        
+        .tabs {
+            display: flex;
+            background: white;
+            border-radius: 15px;
+            padding: 4px;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .customers-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .customer-card {
+            background: white;
+            border-radius: 20px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        
+        .customer-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .customer-info {
+            flex: 1;
+        }
+        
+        .customer-name {
+            font-weight: 800;
+            color: #1e2b5c;
+            margin-bottom: 4px;
+            font-size: 16px;
+        }
+        
+        .customer-phone {
+            font-size: 13px;
+            color: #667eea;
+            margin-bottom: 4px;
+            direction: ltr;
+            text-align: right;
+        }
+        
+        .customer-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 11px;
+            color: #666;
+        }
+        
+        .customer-stats span {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        
+        .badge-gold {
+            background: #ffd700;
+            color: #1e2b5c;
+        }
+        
+        .badge-silver {
+            background: #e0e0e0;
+            color: #333;
+        }
+        
+        .fab {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            cursor: pointer;
+            text-decoration: none;
+            border: 3px solid #ffd700;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 16px;
+            border-top: 1px solid #f0f0f0;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 25px 25px 0 0;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #999;
+            font-size: 12px;
+            gap: 4px;
+        }
+        
+        .nav-item.active {
+            color: #667eea;
+        }
+        
+        .nav-item span {
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <a href="index.html" class="back-btn">←</a>
+            <h1>👥 مشتریان</h1>
+            <div style="width: 40px;"></div>
+        </div>
+        
+        <div class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-value" id="totalCustomers">۲۴۸</div>
+                <div class="stat-label">کل مشتریان</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="buyers">۱۵۶</div>
+                <div class="stat-label">خریدار</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="sellers">۹۲</div>
+                <div class="stat-label">فروشنده</div>
+            </div>
+        </div>
+        
+        <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="searchInput" placeholder="جستجو در نام، تلفن، ...">
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="filterCustomers('all')">همه</div>
+            <div class="tab" onclick="filterCustomers('buyer')">خریدار</div>
+            <div class="tab" onclick="filterCustomers('seller')">فروشنده</div>
+            <div class="tab" onclick="filterCustomers('both')">هر دو</div>
+        </div>
+        
+        <div class="customers-list" id="customersList"></div>
+        
+        <a href="add-customer.html" class="fab">👤</a>
+        
+        <div class="bottom-nav">
+            <a href="index.html" class="nav-item">
+                <span>🏠</span>
+                <span>خانه</span>
+            </a>
+            <a href="properties.html" class="nav-item">
+                <span>🏘️</span>
+                <span>ملک‌ها</span>
+            </a>
+            <a href="customers.html" class="nav-item active">
+                <span>👥</span>
+                <span>مشتریان</span>
+            </a>
+            <a href="reports.html" class="nav-item">
+                <span>📊</span>
+                <span>گزارشات</span>
+            </a>
+            <a href="settings.html" class="nav-item">
+                <span>⚙️</span>
+                <span>تنظیمات</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') 
+            ? 'http://localhost:5000/api'
+            : '/api';
+        
+        // دیتای نمونه برای زمانی که API در دسترس نیست یا هنوز مشتری‌ای ثبت نشده
+        const mockCustomers = [
+            { id: 1, name: 'علی محمدی', phone: '۰۹۱۲۳۴۵۶۷۸۹', type: 'buyer', deals: 3, totalValue: 1250000000, lastDeal: '۱۴۰۲/۱۱/۱۵', isVip: true },
+            { id: 2, name: 'سارا احمدی', phone: '۰۹۳۵۵۵۸۸۹۹', type: 'seller', deals: 2, totalValue: 3800000000, lastDeal: '۱۴۰۲/۱۱/۱۰', isVip: true }
+        ];
+
+        let customers = [];
+
+        function displayCustomers(filterType = 'all') {
+            const list = document.getElementById('customersList');
+
+            let filtered = customers;
+            if (filterType !== 'all') {
+                filtered = customers.filter(c => c.type === filterType || (filterType === 'both' && c.type === 'both'));
+            }
+
+            let html = '';
+            filtered.forEach(c => {
+                const initials = c.name.split(' ').map(n => n[0]).join('');
+                const deals = c.deals || 0;
+                const totalValue = c.totalValue || 0;
+                const lastDeal = c.lastDeal || (c.created_at ? new Date(c.created_at).toLocaleDateString('fa-IR') : '-');
+
+                html += `
+                    <div class="customer-card">
+                        <div class="customer-avatar">${initials}</div>
+                        <div class="customer-info">
+                            <div style="display: flex; justify-content: space-between;">
+                                <div class="customer-name">${c.name}</div>
+                                ${c.isVip ? '<span class="badge badge-gold">VIP</span>' : ''}
+                            </div>
+                            <div class="customer-phone">${c.phone}</div>
+                            <div class="customer-stats">
+                                <span>📋 ${deals} معامله</span>
+                                <span>💰 ${(totalValue / 1000000000).toFixed(1)} میلیارد</span>
+                                <span>📅 ${lastDeal}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            list.innerHTML = html || '<div style="text-align:center; padding:40px; color:#999;">مشتری‌ای یافت نشد</div>';
+        }
+
+        async function loadCustomers() {
+            try {
+                const response = await fetch(`${API_URL}/customers`);
+                if (!response.ok) throw new Error('Network error');
+                const data = await response.json();
+                customers = data.length ? data : mockCustomers;
+
+                document.getElementById('totalCustomers').textContent = customers.length;
+                document.getElementById('buyers').textContent = customers.filter(c => c.type === 'buyer').length;
+                document.getElementById('sellers').textContent = customers.filter(c => c.type === 'seller').length;
+
+                displayCustomers();
+            } catch (error) {
+                console.warn('Using mock data:', error);
+                customers = mockCustomers;
+                displayCustomers();
+            }
+        }
+
+        function filterCustomers(type) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            displayCustomers(type);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase();
+            const filtered = customers.filter(c =>
+                c.name.toLowerCase().includes(query) || c.phone.includes(query)
+            );
+
+            const list = document.getElementById('customersList');
+            let html = '';
+            filtered.forEach(c => {
+                const initials = c.name.split(' ').map(n => n[0]).join('');
+                html += `
+                    <div class="customer-card">
+                        <div class="customer-avatar">${initials}</div>
+                        <div class="customer-info">
+                            <div class="customer-name">${c.name}</div>
+                            <div class="customer-phone">${c.phone}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            list.innerHTML = html;
+        });
+
+        loadCustomers();
+    </script>
+</body>
+</html>

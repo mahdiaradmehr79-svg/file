@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مالکان | املاک</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        body {
+            background: #f5f7fb;
+            padding: 16px;
+        }
+        
+        .app {
+            max-width: 600px;
+            margin: 0 auto;
+            padding-bottom: 80px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e2b5c 0%, #2a3a6e 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+        }
+        
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 18px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1e2b5c;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .top-owners {
+            background: white;
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .top-title {
+            font-weight: 700;
+            color: #1e2b5c;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .owner-rank {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .rank-number {
+            width: 30px;
+            height: 30px;
+            background: #ffd700;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #1e2b5c;
+        }
+        
+        .owners-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .owner-card {
+            background: white;
+            border-radius: 20px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+        }
+        
+        .owner-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #1e2b5c, #2a3a6e);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffd700;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .owner-info {
+            flex: 1;
+        }
+        
+        .owner-name {
+            font-weight: 800;
+            color: #1e2b5c;
+            margin-bottom: 4px;
+        }
+        
+        .owner-details {
+            display: flex;
+            gap: 15px;
+            font-size: 12px;
+            color: #666;
+            margin-top: 8px;
+        }
+        
+        .properties-count {
+            background: #f0f2f5;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+        }
+        
+        .fab {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            cursor: pointer;
+            text-decoration: none;
+            border: 3px solid #ffd700;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 16px;
+            border-top: 1px solid #f0f0f0;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 25px 25px 0 0;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #999;
+            font-size: 12px;
+            gap: 4px;
+        }
+        
+        .nav-item.active {
+            color: #667eea;
+        }
+        
+        .nav-item span {
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <a href="index.html" class="back-btn">←</a>
+            <h1>🔑 مالکان</h1>
+            <div style="width: 40px;"></div>
+        </div>
+        
+        <div class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-value" id="totalOwners">۱۵۶</div>
+                <div class="stat-label">کل مالکان</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalProperties">۳۴۲</div>
+                <div class="stat-label">تعداد ملک</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="avgPerOwner">۲.۲</div>
+                <div class="stat-label">میانگین ملک</div>
+            </div>
+        </div>
+        
+        <div class="top-owners">
+            <div class="top-title">🏆 برترین مالکان</div>
+            <div class="owner-rank">
+                <div class="rank-number">۱</div>
+                <div>احمد محمدی</div>
+                <div style="margin-right: auto; font-weight: 700;">۱۲ ملک</div>
+            </div>
+            <div class="owner-rank">
+                <div class="rank-number">۲</div>
+                <div>سعید رضایی</div>
+                <div style="margin-right: auto; font-weight: 700;">۹ ملک</div>
+            </div>
+            <div class="owner-rank">
+                <div class="rank-number">۳</div>
+                <div>مهدی کریمی</div>
+                <div style="margin-right: auto; font-weight: 700;">۸ ملک</div>
+            </div>
+        </div>
+        
+        <div class="owners-list" id="ownersList"></div>
+        
+        <a href="add-owner.html" class="fab">🔑</a>
+        
+        <div class="bottom-nav">
+            <a href="index.html" class="nav-item">
+                <span>🏠</span>
+                <span>خانه</span>
+            </a>
+            <a href="properties.html" class="nav-item">
+                <span>🏘️</span>
+                <span>ملک‌ها</span>
+            </a>
+            <a href="owners.html" class="nav-item active">
+                <span>🔑</span>
+                <span>مالکان</span>
+            </a>
+            <a href="reports.html" class="nav-item">
+                <span>📊</span>
+                <span>گزارشات</span>
+            </a>
+            <a href="settings.html" class="nav-item">
+                <span>⚙️</span>
+                <span>تنظیمات</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') 
+            ? 'http://localhost:5000/api'
+            : '/api';
+        
+        // دیتای نمونه برای زمانی که API در دسترس نیست یا هنوز مالکی ثبت نشده
+        const mockOwners = [
+            { name: 'احمد محمدی', phone: '۰۹۱۲۳۴۵۶۷۸۹', properties: 12, totalValue: 28500000000, lastDeal: '۱۴۰۲/۱۱/۱۵' },
+            { name: 'سعید رضایی', phone: '۰۹۳۵۵۵۸۸۹۹', properties: 9, totalValue: 19400000000, lastDeal: '۱۴۰۲/۱۱/۱۰' },
+            { name: 'مهدی کریمی', phone: '۰۹۱۲۲۲۳۳۴۴', properties: 8, totalValue: 16700000000, lastDeal: '۱۴۰۲/۱۱/۰۵' }
+        ];
+
+        function displayOwners(owners) {
+            const list = document.getElementById('ownersList');
+            let html = '';
+
+            owners.forEach(o => {
+                const properties = o.properties || 0;
+                const totalValue = o.totalValue || 0;
+                const lastDeal = o.lastDeal || (o.created_at ? new Date(o.created_at).toLocaleDateString('fa-IR') : '-');
+                html += `
+                    <div class="owner-card">
+                        <div class="owner-avatar">${o.name[0]}</div>
+                        <div class="owner-info">
+                            <div style="display: flex; justify-content: space-between;">
+                                <div class="owner-name">${o.name}</div>
+                                <span class="properties-count">${properties} ملک</span>
+                            </div>
+                            <div class="owner-phone" style="color: #667eea; font-size: 13px;">${o.phone}</div>
+                            <div class="owner-details">
+                                <span>💰 ${(totalValue / 1000000000).toFixed(1)} میلیارد</span>
+                                <span>📅 آخرین: ${lastDeal}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            list.innerHTML = html || '<div style="text-align:center; padding:40px; color:#999;">هنوز مالکی ثبت نشده</div>';
+        }
+
+        async function loadOwners() {
+            try {
+                const response = await fetch(`${API_URL}/owners`);
+                if (!response.ok) throw new Error('Network error');
+                const owners = await response.json();
+                displayOwners(owners.length ? owners : mockOwners);
+                document.getElementById('totalOwners').textContent = owners.length;
+            } catch (error) {
+                console.warn('Using mock data:', error);
+                displayOwners(mockOwners);
+            }
+        }
+
+        loadOwners();
+    </script>
+</body>
+</html>

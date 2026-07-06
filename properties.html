@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>لیست ملک‌ها | املاک</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        body {
+            background: #f5f7fb;
+            padding: 16px;
+        }
+        
+        .app {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e2b5c 0%, #2a3a6e 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 10px 25px rgba(30, 43, 92, 0.2);
+        }
+        
+        .header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+        }
+        
+        .search-section {
+            background: white;
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #f8faff;
+            border-radius: 15px;
+            padding: 4px 16px;
+            border: 2px solid #e0e0e0;
+            margin-bottom: 12px;
+        }
+        
+        .search-box input {
+            flex: 1;
+            border: none;
+            padding: 14px 8px;
+            font-size: 15px;
+            background: transparent;
+            outline: none;
+        }
+        
+        .search-box span {
+            color: #667eea;
+            font-size: 20px;
+        }
+        
+        .filter-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-chip {
+            background: #f0f2f5;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+        
+        .filter-chip.active {
+            background: #1e2b5c;
+            color: white;
+        }
+        
+        .filter-chip.active span {
+            color: #ffd700;
+        }
+        
+        .filter-chip span {
+            color: #667eea;
+        }
+        
+        .properties-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 80px;
+        }
+        
+        .property-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border: 1px solid rgba(0,0,0,0.03);
+            cursor: pointer;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(30, 43, 92, 0.1);
+        }
+        
+        .card-image {
+            position: relative;
+            height: 200px;
+            background: #f0f0f0;
+        }
+        
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .image-count {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .status-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 6px 14px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 700;
+            background: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .status-available {
+            background: #e3fcef;
+            color: #0b5e42;
+        }
+        
+        .status-sold {
+            background: #ffe5e5;
+            color: #ff4444;
+        }
+        
+        .status-negotiation {
+            background: #fff4e5;
+            color: #ff8800;
+        }
+        
+        .card-content {
+            padding: 16px;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #1e2b5c;
+            margin-bottom: 8px;
+        }
+        
+        .card-price {
+            font-size: 22px;
+            font-weight: 900;
+            color: #667eea;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .card-price span {
+            font-size: 14px;
+            color: #999;
+            font-weight: 400;
+        }
+        
+        .card-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            color: #666;
+            background: #f8faff;
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+        
+        .feature-item span {
+            color: #1e2b5c;
+        }
+        
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-location {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            color: #888;
+        }
+        
+        .card-date {
+            font-size: 12px;
+            color: #aaa;
+        }
+        
+        .fab-filter {
+            position: fixed;
+            bottom: 90px;
+            left: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 28px;
+            background: #1e2b5c;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 5px 20px rgba(30, 43, 92, 0.4);
+            cursor: pointer;
+            border: 3px solid #ffd700;
+            z-index: 100;
+        }
+        
+        .filter-panel {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 30px 30px 0 0;
+            padding: 24px;
+            box-shadow: 0 -5px 30px rgba(0,0,0,0.1);
+            transform: translateY(100%);
+            transition: transform 0.3s;
+            z-index: 1000;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .filter-panel.show {
+            transform: translateY(0);
+        }
+        
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .filter-header h3 {
+            color: #1e2b5c;
+            font-size: 18px;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .filter-group {
+            margin-bottom: 20px;
+        }
+        
+        .filter-label {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .price-inputs {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .price-inputs input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+        
+        .region-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .region-tag {
+            padding: 8px 16px;
+            background: #f0f2f5;
+            border-radius: 25px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        
+        .region-tag.selected {
+            background: #1e2b5c;
+            color: white;
+        }
+        
+        .apply-filter {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 999;
+        }
+        
+        .overlay.show {
+            display: block;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        
+        .empty-state span {
+            font-size: 60px;
+            display: block;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <a href="index.html" class="back-btn">←</a>
+            <h1>🏠 لیست ملک‌ها</h1>
+            <div style="width: 40px;"></div>
+        </div>
+        
+        <div class="search-section">
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" id="searchInput" placeholder="جستجو در عنوان، منطقه، آدرس...">
+            </div>
+            
+            <div class="filter-row" id="quickFilters">
+                <div class="filter-chip active" onclick="filterByStatus('all')">
+                    <span>🏠</span> همه
+                </div>
+                <div class="filter-chip" onclick="filterByStatus('available')">
+                    <span>✅</span> موجود
+                </div>
+                <div class="filter-chip" onclick="filterByStatus('negotiation')">
+                    <span>🤝</span> مذاکره
+                </div>
+                <div class="filter-chip" onclick="filterByStatus('sold')">
+                    <span>💰</span> فروخته
+                </div>
+                <div class="filter-chip" onclick="filterByStatus('rented')">
+                    <span>🔑</span> رهن/اجاره
+                </div>
+            </div>
+        </div>
+        
+        <div class="properties-grid" id="propertiesGrid">
+            <div class="loading">در حال بارگذاری ملک‌ها...</div>
+        </div>
+        
+        <div class="fab-filter" onclick="toggleFilterPanel()">⚙️</div>
+        
+        <div class="overlay" id="overlay" onclick="toggleFilterPanel()"></div>
+        <div class="filter-panel" id="filterPanel">
+            <div class="filter-header">
+                <h3>⚙️ فیلتر پیشرفته</h3>
+                <button class="close-btn" onclick="toggleFilterPanel()">✕</button>
+            </div>
+            
+            <div class="filter-group">
+                <div class="filter-label">💰 محدوده قیمت (تومان)</div>
+                <div class="price-inputs">
+                    <input type="number" id="minPrice" placeholder="حداقل">
+                    <input type="number" id="maxPrice" placeholder="حداکثر">
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <div class="filter-label">📍 منطقه</div>
+                <div class="region-tags" id="regionTags"></div>
+            </div>
+            
+            <div class="filter-group">
+                <div class="filter-label">🏗️ امکانات</div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <label style="display: flex; align-items: center; gap: 8px;">
+                        <input type="checkbox" id="filterPackage"> پکیج
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px;">
+                        <input type="checkbox" id="filterParking"> پارکینگ
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px;">
+                        <input type="checkbox" id="filterElevator"> آسانسور
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px;">
+                        <input type="checkbox" id="filterWarehouse"> انبار
+                    </label>
+                </div>
+            </div>
+            
+            <button class="apply-filter" onclick="applyAdvancedFilter()">اعمال فیلتر</button>
+            <button class="apply-filter" onclick="resetFilters()" style="background: #f0f0f0; color: #333; margin-top: 10px;">حذف فیلترها</button>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') 
+            ? 'http://localhost:5000/api'
+            : '/api';
+        
+        let allProperties = [];
+        let currentFilter = 'all';
+        
+        // دیتای نمونه برای زمانی که API در دسترس نیست
+        const mockProperties = [
+            {
+                id: 1,
+                title: 'آپارتمان الهیه',
+                price: 3800000000,
+                area: 150,
+                region: 'الهیه',
+                status: 'available',
+                floor_type: 'سرامیک',
+                has_package: true,
+                has_parking: true,
+                has_elevator: true,
+                has_warehouse: false,
+                images: [],
+                created_at: '2024-01-15'
+            },
+            {
+                id: 2,
+                title: 'ویلای چالوس',
+                price: 4500000000,
+                area: 200,
+                region: 'چالوس',
+                status: 'available',
+                floor_type: 'پارکت',
+                has_package: true,
+                has_parking: true,
+                has_elevator: false,
+                has_warehouse: true,
+                images: [],
+                created_at: '2024-01-10'
+            },
+            {
+                id: 3,
+                title: 'مغازه ستارخان',
+                price: 800000000,
+                area: 40,
+                region: 'ستارخان',
+                status: 'negotiation',
+                floor_type: 'موکت',
+                has_package: false,
+                has_parking: false,
+                has_elevator: false,
+                has_warehouse: false,
+                images: [],
+                created_at: '2024-01-05'
+            }
+        ];
+        
+        async function loadProperties() {
+            const grid = document.getElementById('propertiesGrid');
+            grid.innerHTML = '<div class="loading">⏳ در حال بارگذاری...</div>';
+            
+            try {
+                const response = await fetch(`${API_URL}/properties`);
+                if (!response.ok) throw new Error('Network error');
+                allProperties = await response.json();
+                
+                if (allProperties.length === 0) {
+                    allProperties = mockProperties;
+                }
+                
+                displayProperties(allProperties);
+                
+                const regions = [...new Set(allProperties.map(p => p.region))];
+                const regionTags = document.getElementById('regionTags');
+                regionTags.innerHTML = regions.map(r => 
+                    `<span class="region-tag" onclick="selectRegion('${r}')">${r}</span>`
+                ).join('');
+                
+            } catch (error) {
+                console.warn('Using mock data:', error);
+                allProperties = mockProperties;
+                displayProperties(allProperties);
+                
+                const regions = [...new Set(allProperties.map(p => p.region))];
+                const regionTags = document.getElementById('regionTags');
+                regionTags.innerHTML = regions.map(r => 
+                    `<span class="region-tag" onclick="selectRegion('${r}')">${r}</span>`
+                ).join('');
+            }
+        }
+        
+        function displayProperties(properties) {
+            const grid = document.getElementById('propertiesGrid');
+            
+            if (properties.length === 0) {
+                grid.innerHTML = '<div class="empty-state"><span>🔍</span>ملکی با این مشخصات یافت نشد</div>';
+                return;
+            }
+            
+            let html = '';
+            properties.forEach(prop => {
+                let statusClass = '';
+                let statusText = '';
+                
+                switch(prop.status) {
+                    case 'available':
+                        statusClass = 'status-available';
+                        statusText = '✅ موجود';
+                        break;
+                    case 'sold':
+                        statusClass = 'status-sold';
+                        statusText = '💰 فروخته شد';
+                        break;
+                    case 'negotiation':
+                        statusClass = 'status-negotiation';
+                        statusText = '🤝 در مذاکره';
+                        break;
+                    default:
+                        statusClass = 'status-available';
+                        statusText = '✅ موجود';
+                }
+                
+                const firstImage = prop.images && prop.images.length > 0 
+                    ? prop.images[0] 
+                    : 'https://via.placeholder.com/400x300?text=No+Image';
+                
+                const imageCount = prop.images ? prop.images.length : 0;
+                
+                html += `
+                    <div class="property-card" onclick="viewProperty('${prop.id}')">
+                        <div class="card-image">
+                            <img src="${firstImage}" alt="${prop.title}">
+                            ${imageCount > 1 ? `
+                                <div class="image-count">
+                                    <span>📷</span> ${imageCount}
+                                </div>
+                            ` : ''}
+                            <div class="status-badge ${statusClass}">${statusText}</div>
+                        </div>
+                        
+                        <div class="card-content">
+                            <h3 class="card-title">${prop.title}</h3>
+                            
+                            <div class="card-price">
+                                ${prop.price.toLocaleString()} <span>تومان</span>
+                            </div>
+                            
+                            <div class="card-features">
+                                <div class="feature-item">
+                                    <span>📐</span> ${prop.area} متر
+                                </div>
+                                <div class="feature-item">
+                                    <span>📍</span> ${prop.region}
+                                </div>
+                                ${prop.has_package ? '<div class="feature-item"><span>🔥</span> پکیج</div>' : ''}
+                                ${prop.has_parking ? '<div class="feature-item"><span>🚗</span> پارکینگ</div>' : ''}
+                                ${prop.has_elevator ? '<div class="feature-item"><span>🛗</span> آسانسور</div>' : ''}
+                                ${prop.has_warehouse ? '<div class="feature-item"><span>📦</span> انبار</div>' : ''}
+                            </div>
+
+                            <div class="card-footer">
+                                <div class="card-location">
+                                    <span>📍</span> ${prop.region}
+                                </div>
+                                <div class="card-date">${prop.created_at ? new Date(prop.created_at).toLocaleDateString('fa-IR') : ''}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            grid.innerHTML = html;
+        }
+
+        function filterByStatus(status) {
+            currentFilter = status;
+            document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.remove('active'));
+            if (event && event.target) {
+                event.target.closest('.filter-chip').classList.add('active');
+            }
+
+            if (status === 'all') {
+                displayProperties(allProperties);
+            } else {
+                const filtered = allProperties.filter(p => p.status === status);
+                displayProperties(filtered);
+            }
+        }
+
+        function viewProperty(id) {
+            window.location.href = `property-detail.html?id=${id}`;
+        }
+
+        function selectRegion(region) {
+            document.querySelectorAll('.region-tag').forEach(tag => tag.classList.remove('selected'));
+            if (event && event.target) {
+                event.target.classList.add('selected');
+            }
+            const filtered = allProperties.filter(p => p.region === region);
+            displayProperties(filtered);
+        }
+
+        function toggleFilterPanel() {
+            document.getElementById('filterPanel').classList.toggle('show');
+            document.getElementById('overlay').classList.toggle('show');
+        }
+
+        function applyAdvancedFilter() {
+            const minPrice = parseFloat(document.getElementById('minPrice').value) || 0;
+            const maxPrice = parseFloat(document.getElementById('maxPrice').value) || Infinity;
+            const needPackage = document.getElementById('filterPackage').checked;
+            const needParking = document.getElementById('filterParking').checked;
+            const needElevator = document.getElementById('filterElevator').checked;
+            const needWarehouse = document.getElementById('filterWarehouse').checked;
+
+            const filtered = allProperties.filter(p => {
+                if (p.price < minPrice || p.price > maxPrice) return false;
+                if (needPackage && !p.has_package) return false;
+                if (needParking && !p.has_parking) return false;
+                if (needElevator && !p.has_elevator) return false;
+                if (needWarehouse && !p.has_warehouse) return false;
+                return true;
+            });
+
+            displayProperties(filtered);
+            toggleFilterPanel();
+        }
+
+        function resetFilters() {
+            document.getElementById('minPrice').value = '';
+            document.getElementById('maxPrice').value = '';
+            document.getElementById('filterPackage').checked = false;
+            document.getElementById('filterParking').checked = false;
+            document.getElementById('filterElevator').checked = false;
+            document.getElementById('filterWarehouse').checked = false;
+            document.querySelectorAll('.region-tag').forEach(tag => tag.classList.remove('selected'));
+            displayProperties(allProperties);
+            toggleFilterPanel();
+        }
+
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase();
+            const filtered = allProperties.filter(p =>
+                p.title.toLowerCase().includes(query) ||
+                p.region.toLowerCase().includes(query) ||
+                (p.address && p.address.toLowerCase().includes(query))
+            );
+            displayProperties(filtered);
+        });
+
+        loadProperties();
+    </script>
+</body>
+</html>

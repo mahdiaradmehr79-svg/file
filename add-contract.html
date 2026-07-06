@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>قرارداد جدید | املاک</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        body {
+            background: #f5f7fb;
+            padding: 16px;
+        }
+        
+        .app {
+            max-width: 600px;
+            margin: 0 auto;
+            padding-bottom: 30px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e2b5c 0%, #2a3a6e 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+        }
+        
+        .contract-type {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .type-card {
+            background: white;
+            border-radius: 20px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .type-card.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea10, #764ba210);
+        }
+        
+        .type-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        
+        .type-title {
+            font-weight: 700;
+            color: #1e2b5c;
+            font-size: 14px;
+        }
+        
+        .type-desc {
+            font-size: 10px;
+            color: #666;
+            margin-top: 4px;
+        }
+        
+        .search-box {
+            background: white;
+            border-radius: 16px;
+            padding: 4px 16px;
+            display: flex;
+            align-items: center;
+            border: 2px solid #e0e0e0;
+            margin-bottom: 20px;
+        }
+        
+        .search-box input {
+            flex: 1;
+            border: none;
+            padding: 14px 8px;
+            font-size: 15px;
+            background: transparent;
+            outline: none;
+        }
+        
+        .search-box span {
+            color: #667eea;
+            font-size: 20px;
+        }
+        
+        .form-container {
+            background: white;
+            border-radius: 30px;
+            padding: 24px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #1e2b5c;
+            margin: 20px 0 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+        
+        .section-title span {
+            background: #ffd700;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 13px;
+        }
+        
+        .required-star {
+            color: #ff4444;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            font-size: 14px;
+            font-family: 'Vazirmatn';
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+        
+        .price-input {
+            position: relative;
+        }
+        
+        .price-input input {
+            padding-left: 60px;
+        }
+        
+        .price-input::after {
+            content: 'تومان';
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 12px;
+        }
+        
+        .select-property {
+            background: #f8faff;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .select-property:hover {
+            border-color: #667eea;
+        }
+        
+        .property-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .property-image {
+            width: 50px;
+            height: 50px;
+            background: #e0e0e0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+        
+        .property-info h4 {
+            color: #1e2b5c;
+            font-size: 15px;
+        }
+        
+        .property-info p {
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .commission-box {
+            background: linear-gradient(135deg, #667eea10, #764ba210);
+            border-radius: 16px;
+            padding: 16px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .commission-label {
+            font-weight: 600;
+            color: #1e2b5c;
+        }
+        
+        .commission-amount {
+            font-size: 20px;
+            font-weight: 800;
+            color: #28a745;
+        }
+        
+        .percent-input {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .percent-input input {
+            width: 70px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .client-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        .client-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #f8faff;
+            border-radius: 16px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .client-card.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea10, #764ba210);
+        }
+        
+        .client-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+        
+        .client-info {
+            flex: 1;
+        }
+        
+        .client-name {
+            font-weight: 700;
+            color: #1e2b5c;
+        }
+        
+        .client-phone {
+            font-size: 11px;
+            color: #667eea;
+        }
+        
+        .add-client {
+            color: #667eea;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        
+        .date-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+        }
+        
+        .file-upload {
+            border: 2px dashed #e0e0e0;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            margin: 20px 0;
+        }
+        
+        .file-upload span {
+            font-size: 40px;
+            color: #667eea;
+        }
+        
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 30px 0 20px;
+        }
+        
+        .btn {
+            padding: 16px;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+            grid-column: span 2;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 16px;
+            border-top: 1px solid #f0f0f0;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 25px 25px 0 0;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #999;
+            font-size: 12px;
+            gap: 4px;
+        }
+        
+        .nav-item.active {
+            color: #667eea;
+        }
+        
+        .nav-item span {
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <a href="active-contract.html" class="back-btn">←</a>
+            <h1>📝 قرارداد جدید</h1>
+            <div style="width: 40px;"></div>
+        </div>
+        
+        <div class="contract-type">
+            <div class="type-card selected" onclick="selectType(this, 'sale')">
+                <div class="type-icon">💰</div>
+                <div class="type-title">خرید/فروش</div>
+                <div class="type-desc">انتقال قطعی</div>
+            </div>
+            <div class="type-card" onclick="selectType(this, 'rent')">
+                <div class="type-icon">🔑</div>
+                <div class="type-title">رهن/اجاره</div>
+                <div class="type-desc">اجاره ماهانه</div>
+            </div>
+            <div class="type-card" onclick="selectType(this, 'pre-sale')">
+                <div class="type-icon">🏗️</div>
+                <div class="type-title">پیش‌فروش</div>
+                <div class="type-desc">سفارش ساخت</div>
+            </div>
+        </div>
+        
+        <div class="search-box">
+            <span>🔍</span>
+            <input type="text" placeholder="جستجوی ملک (عنوان، آدرس، کد)">
+        </div>
+        
+        <div class="form-container">
+            <div class="section-title">
+                <span>🏠</span>
+                اطلاعات ملک
+            </div>
+            
+            <div class="select-property">
+                <select id="propertySelect" class="form-control" style="width:100%;" onchange="onPropertyChange()">
+                    <option value="">⏳ در حال بارگذاری ملک‌ها...</option>
+                </select>
+            </div>
+            
+            <div class="section-title">
+                <span>👤</span>
+                مالک
+            </div>
+            
+            <select id="ownerSelect" class="form-control" style="width:100%; margin-bottom: 16px;">
+                <option value="">⏳ در حال بارگذاری مالکان...</option>
+            </select>
+            
+            <div class="section-title">
+                <span>👥</span>
+                خریدار/مستاجر
+            </div>
+            
+            <select id="customerSelect" class="form-control" style="width:100%; margin-bottom: 16px;">
+                <option value="">⏳ در حال بارگذاری مشتریان...</option>
+            </select>
+            
+            <div class="section-title">
+                <span>💰</span>
+                مبلغ قرارداد
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">مبلغ معامله <span class="required-star">*</span></label>
+                    <div class="price-input">
+                        <input type="number" id="contractAmount" class="form-control" value="" oninput="calcCommission()">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">پیش‌پرداخت</label>
+                    <div class="price-input">
+                        <input type="number" id="downPayment" class="form-control" value="">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="commission-box">
+                <div>
+                    <div class="commission-label">کمیسیون (درصد)</div>
+                    <div class="percent-input">
+                        <input type="number" id="commissionPercent" value="2.5" onchange="calcCommission()">
+                        <span>%</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="commission-label">مبلغ کمیسیون</div>
+                    <div class="commission-amount" id="commissionAmount">۹۵,۰۰۰,۰۰۰</div>
+                </div>
+            </div>
+            
+            <div class="section-title">
+                <span>📅</span>
+                تاریخ قرارداد
+            </div>
+            
+            <div class="date-group">
+                <div class="form-group">
+                    <label class="form-label">تاریخ شروع</label>
+                    <input type="text" id="startDate" class="form-control" value="">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">تاریخ پایان</label>
+                    <input type="text" id="endDate" class="form-control" value="">
+                </div>
+            </div>
+            
+            <div class="checkbox-row">
+                <input type="checkbox" id="urgent" style="width: 20px; height: 20px;">
+                <label for="urgent" style="font-weight: 600;">قرارداد فوری (کمیسیون ویژه)</label>
+            </div>
+            
+            <div class="checkbox-row">
+                <input type="checkbox" id="installment" style="width: 20px; height: 20px;">
+                <label for="installment" style="font-weight: 600;">پرداخت قسطی</label>
+            </div>
+            
+            <div class="form-group full-width">
+                <label class="form-label">شرایط و توضیحات</label>
+                <textarea id="contractNotes" class="form-control" rows="4" placeholder="شرایط خاص قرارداد، توافقات، موارد مهم ..."></textarea>
+            </div>
+            
+            <div class="file-upload" onclick="alert('آپلود فایل قرارداد')">
+                <span>📎</span>
+                <div>آپلود فایل قرارداد (PDF, عکس)</div>
+                <div style="font-size: 11px; color: #999;">حداکثر ۵ مگابایت</div>
+            </div>
+            
+            <div id="statusMessage" style="margin: 12px 0; font-size: 13px;"></div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-secondary" onclick="window.location.href='active-contract.html'">انصراف</button>
+                <button type="button" class="btn btn-primary" id="saveContractBtn" onclick="saveContract()">ذخیره قرارداد</button>
+            </div>
+            <button type="button" class="btn btn-success" onclick="saveAndPrint()">💾 ذخیره و چاپ قرارداد</button>
+        </div>
+        
+        <div class="bottom-nav">
+            <a href="index.html" class="nav-item">
+                <span>🏠</span>
+                <span>خانه</span>
+            </a>
+            <a href="properties.html" class="nav-item">
+                <span>🏘️</span>
+                <span>ملک‌ها</span>
+            </a>
+            <a href="customers.html" class="nav-item">
+                <span>👥</span>
+                <span>مشتریان</span>
+            </a>
+            <a href="reports.html" class="nav-item active">
+                <span>📊</span>
+                <span>گزارشات</span>
+            </a>
+            <a href="settings.html" class="nav-item">
+                <span>⚙️</span>
+                <span>تنظیمات</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') 
+            ? 'http://localhost:5000/api'
+            : '/api';
+
+        let selectedContractType = 'sale';
+        let allProperties = [];
+
+        function selectType(element, type) {
+            document.querySelectorAll('.type-card').forEach(c => c.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedContractType = type;
+        }
+
+        function calcCommission() {
+            const percent = parseFloat(document.getElementById('commissionPercent').value) || 0;
+            const amount = parseFloat(document.getElementById('contractAmount').value) || 0;
+            const commission = Math.round(amount * percent / 100);
+            document.getElementById('commissionAmount').textContent = commission.toLocaleString();
+        }
+
+        function onPropertyChange() {
+            const select = document.getElementById('propertySelect');
+            const prop = allProperties.find(p => p.id === select.value);
+            if (prop) {
+                document.getElementById('contractAmount').value = prop.price || '';
+                calcCommission();
+            }
+        }
+
+        async function loadFormData() {
+            try {
+                const propRes = await fetch(`${API_URL}/properties`);
+                allProperties = propRes.ok ? await propRes.json() : [];
+                const propSelect = document.getElementById('propertySelect');
+                propSelect.innerHTML = allProperties.length
+                    ? allProperties.map(p => `<option value="${p.id}">${p.title} - ${p.region} (${(p.price || 0).toLocaleString()} تومان)</option>`).join('')
+                    : '<option value="">هیچ ملکی ثبت نشده — اول یک ملک اضافه کنید</option>';
+                if (allProperties.length) onPropertyChange();
+            } catch (e) {
+                document.getElementById('propertySelect').innerHTML = '<option value="">❌ خطا در بارگذاری ملک‌ها</option>';
+            }
+
+            try {
+                const ownerRes = await fetch(`${API_URL}/owners`);
+                const owners = ownerRes.ok ? await ownerRes.json() : [];
+                const ownerSelect = document.getElementById('ownerSelect');
+                ownerSelect.innerHTML = owners.length
+                    ? owners.map(o => `<option value="${o.id}" data-name="${o.name}">${o.name} - ${o.phone}</option>`).join('')
+                    : '<option value="">هیچ مالکی ثبت نشده</option>';
+            } catch (e) {
+                document.getElementById('ownerSelect').innerHTML = '<option value="">❌ خطا در بارگذاری مالکان</option>';
+            }
+
+            try {
+                const custRes = await fetch(`${API_URL}/customers`);
+                const customers = custRes.ok ? await custRes.json() : [];
+                const custSelect = document.getElementById('customerSelect');
+                custSelect.innerHTML = customers.length
+                    ? customers.map(c => `<option value="${c.id}" data-name="${c.name}">${c.name} - ${c.phone}</option>`).join('')
+                    : '<option value="">هیچ مشتری‌ای ثبت نشده</option>';
+            } catch (e) {
+                document.getElementById('customerSelect').innerHTML = '<option value="">❌ خطا در بارگذاری مشتریان</option>';
+            }
+        }
+
+        async function saveContract() {
+            const statusMsg = document.getElementById('statusMessage');
+            const btn = document.getElementById('saveContractBtn');
+
+            const propertySelect = document.getElementById('propertySelect');
+            const ownerSelect = document.getElementById('ownerSelect');
+            const customerSelect = document.getElementById('customerSelect');
+            const amount = document.getElementById('contractAmount').value;
+
+            if (!propertySelect.value || !amount) {
+                statusMsg.style.color = '#ff4444';
+                statusMsg.textContent = '❌ انتخاب ملک و وارد کردن مبلغ قرارداد الزامی است';
+                return;
+            }
+
+            const selectedProperty = allProperties.find(p => p.id === propertySelect.value);
+            const commissionPercent = document.getElementById('commissionPercent').value;
+            const commission = Math.round((parseFloat(amount) || 0) * (parseFloat(commissionPercent) || 0) / 100);
+
+            const payload = {
+                property_id: propertySelect.value,
+                property_title: selectedProperty ? selectedProperty.title : '',
+                owner_id: ownerSelect.value || '',
+                owner_name: ownerSelect.selectedOptions[0] ? (ownerSelect.selectedOptions[0].dataset.name || '') : '',
+                customer_id: customerSelect.value || '',
+                customer_name: customerSelect.selectedOptions[0] ? (customerSelect.selectedOptions[0].dataset.name || '') : '',
+                contract_type: selectedContractType,
+                amount: amount,
+                commission: commission,
+                commission_percent: commissionPercent,
+                start_date: document.getElementById('startDate').value,
+                end_date: document.getElementById('endDate').value,
+                description: document.getElementById('contractNotes').value
+            };
+
+            btn.disabled = true;
+            btn.textContent = '⏳ در حال ذخیره...';
+
+            try {
+                const response = await fetch(`${API_URL}/contracts`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    statusMsg.style.color = '#0b5e42';
+                    statusMsg.textContent = '✅ قرارداد با موفقیت ذخیره شد!';
+                    setTimeout(() => window.location.href = 'active-contract.html', 1000);
+                } else {
+                    throw new Error(result.error || 'خطا در ثبت قرارداد');
+                }
+            } catch (error) {
+                statusMsg.style.color = '#ff4444';
+                statusMsg.textContent = '❌ ' + error.message;
+                btn.disabled = false;
+                btn.textContent = 'ذخیره قرارداد';
+            }
+        }
+
+        function saveAndPrint() {
+            alert('⚠️ این قابلیت (خروجی PDF قرارداد) هنوز پیاده‌سازی نشده و نیاز به توسعه‌ی جداگانه دارد.');
+        }
+
+        loadFormData();
+    </script>
+</body>
+</html>

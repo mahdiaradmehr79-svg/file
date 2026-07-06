@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>ثبت تراکنش مالی</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        body {
+            background: #f8faff;
+            padding: 16px;
+        }
+        
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 25px;
+            padding: 24px;
+        }
+        
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .back-btn {
+            font-size: 24px;
+            text-decoration: none;
+            color: #667eea;
+            margin-left: 16px;
+        }
+        
+        h2 {
+            color: #1e2b5c;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 8px;
+        }
+        
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: #f8faff;
+            border-radius: 12px;
+            flex: 1;
+            cursor: pointer;
+        }
+        
+        .radio-item.selected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="header">
+            <a href="financial-management.html" class="back-btn">←</a>
+            <h2>💰 ثبت تراکنش جدید</h2>
+        </div>
+        
+        <form id="transactionForm">
+            <div class="form-group">
+                <label class="form-label">نوع تراکنش</label>
+                <div class="radio-group">
+                    <label class="radio-item" onclick="selectType('income', this)">
+                        <input type="radio" name="type" value="income" style="display: none;">
+                        💵 درآمد
+                    </label>
+                    <label class="radio-item" onclick="selectType('expense', this)">
+                        <input type="radio" name="type" value="expense" style="display: none;">
+                        💸 هزینه
+                    </label>
+                    <label class="radio-item" onclick="selectType('commission', this)">
+                        <input type="radio" name="type" value="commission" style="display: none;">
+                        🤝 کمیسیون
+                    </label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">دسته‌بندی</label>
+                <select class="form-control" name="category" id="category">
+                    <option value="sale">🏠 فروش ملک</option>
+                    <option value="rent">🔑 رهن و اجاره</option>
+                    <option value="commission">🤝 کمیسیون</option>
+                    <option value="advertising">📢 هزینه تبلیغات</option>
+                    <option value="office">🏢 هزینه‌های دفتر</option>
+                    <option value="tax">📄 مالیات</option>
+                    <option value="other">🔄 سایر</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">مبلغ (تومان)</label>
+                <input type="number" class="form-control" name="amount" required 
+                       placeholder="مثال: ۵۰۰۰۰۰۰">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">ملک مرتبط (اختیاری)</label>
+                <select class="form-control" name="property_id" id="propertySelect">
+                    <option value="">انتخاب کنید</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">روش پرداخت</label>
+                <select class="form-control" name="payment_method">
+                    <option value="cash">💵 نقدی</option>
+                    <option value="card">💳 کارت به کارت</option>
+                    <option value="check">📝 چک</option>
+                    <option value="pos">🖨️ دستگاه کارتخوان</option>
+                    <option value="transfer">🏦 حواله</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">توضیحات</label>
+                <textarea class="form-control" name="description" rows="3" 
+                          placeholder="توضیحات کامل تراکنش..."></textarea>
+            </div>
+            
+            <button type="submit" class="btn-submit" id="submitBtn">
+                ✅ ثبت تراکنش
+            </button>
+        </form>
+    </div>
+
+    <script>
+        const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') 
+            ? 'http://localhost:5000/api'
+            : '/api';
+        
+        function selectType(type, element) {
+            document.querySelectorAll('.radio-item').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            element.classList.add('selected');
+            
+            const radio = element.querySelector('input[type="radio"]');
+            radio.checked = true;
+        }
+        
+        async function loadProperties() {
+            try {
+                const response = await fetch(`${API_URL}/properties`);
+                const properties = await response.json();
+                
+                const select = document.getElementById('propertySelect');
+                
+                properties.forEach(prop => {
+                    if (prop.status === 'available') {
+                        const option = document.createElement('option');
+                        option.value = prop.id;
+                        option.textContent = `${prop.title} - ${prop.region} (${prop.price.toLocaleString()} تومان)`;
+                        select.appendChild(option);
+                    }
+                });
+                
+            } catch (error) {
+                console.error('خطا:', error);
+            }
+        }
+        
+        document.getElementById('transactionForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            
+            if (data.property_id) {
+                const select = document.getElementById('propertySelect');
+                const selectedOption = select.options[select.selectedIndex];
+                data.property_title = selectedOption.text.split(' - ')[0];
+            }
+            
+            data.user = 'مدیر سیستم';
+            
+            try {
+                const response = await fetch(`${API_URL}/accounting/add-transaction`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert('✅ تراکنش با موفقیت ثبت شد!');
+                    window.location.href = 'financial-management.html';
+                } else {
+                    alert('❌ خطا: ' + result.error);
+                }
+                
+            } catch (error) {
+                alert('❌ خطا در ثبت تراکنش');
+            }
+        });
+        
+        loadProperties();
+    </script>
+</body>
+</html>

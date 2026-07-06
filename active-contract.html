@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>قراردادهای فعال | املاک</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        body {
+            background: #f5f7fb;
+            padding: 16px;
+        }
+        
+        .app {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e2b5c 0%, #2a3a6e 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 10px 25px rgba(30, 43, 92, 0.2);
+        }
+        
+        .header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+        }
+        
+        .stats-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 16px;
+            border-radius: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1e2b5c;
+        }
+        
+        .stat-unit {
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .tabs {
+            display: flex;
+            background: white;
+            border-radius: 15px;
+            padding: 4px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .contracts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .contract-card {
+            background: white;
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.03);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contract-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: #ffd700;
+        }
+        
+        .contract-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .contract-number {
+            background: #f0f2f5;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #1e2b5c;
+        }
+        
+        .contract-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        
+        .status-active {
+            background: #e3fcef;
+            color: #0b5e42;
+        }
+        
+        .status-pending {
+            background: #fff4e5;
+            color: #ff8800;
+        }
+        
+        .contract-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #1e2b5c;
+            margin-bottom: 12px;
+        }
+        
+        .contract-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding: 12px;
+            background: #f8faff;
+            border-radius: 14px;
+        }
+        
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .detail-label {
+            font-size: 11px;
+            color: #999;
+            margin-bottom: 4px;
+        }
+        
+        .detail-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .contract-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px solid #f0f0f0;
+        }
+        
+        .contract-amount {
+            font-size: 18px;
+            font-weight: 900;
+            color: #667eea;
+        }
+        
+        .contract-amount span {
+            font-size: 12px;
+            color: #999;
+            font-weight: 400;
+        }
+        
+        .contract-commission {
+            background: #ffd70020;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #1e2b5c;
+            border: 1px solid #ffd700;
+        }
+        
+        .fab {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            cursor: pointer;
+            text-decoration: none;
+            border: 3px solid #ffd700;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        
+        .empty-state span {
+            font-size: 60px;
+            display: block;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <a href="index.html" class="back-btn">←</a>
+            <h1>📝 قراردادهای فعال</h1>
+            <div style="width: 40px;"></div>
+        </div>
+        
+        <div class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-label">📋 تعداد کل قراردادها</div>
+                <div class="stat-number" id="totalContracts">۰</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">💰 کمیسیون کل</div>
+                <div class="stat-number" id="totalCommission">۰</div>
+                <span class="stat-unit">تومان</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">✅ فعال</div>
+                <div class="stat-number" id="activeCount">۰</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">⏳ در انتظار</div>
+                <div class="stat-number" id="pendingCount">۰</div>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="filterContracts('all')">همه</div>
+            <div class="tab" onclick="filterContracts('sale')">خرید/فروش</div>
+            <div class="tab" onclick="filterContracts('rent')">رهن/اجاره</div>
+            <div class="tab" onclick="filterContracts('mortgage')">پیش‌فروش</div>
+        </div>
+        
+        <div class="contracts-list" id="contractsList">
+            <div class="empty-state">
+                <span>📝</span>
+                در حال بارگذاری...
+            </div>
+        </div>
+        
+        <a href="add-contract.html" class="fab">➕</a>
+    </div>
+
+    <script>
+        const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') 
+            ? 'http://localhost:5000/api'
+            : '/api';
+        
+        let allContracts = [];
+        
+        const mockContracts = [
+            {
+                id: 1,
+                number: 'CON-۱۴۰۲-۰۰۱',
+                title: 'آپارتمان الهیه',
+                type: 'sale',
+                status: 'active',
+                customer: 'علی محمدی',
+                owner: 'احمد کریمی',
+                amount: 3800000000,
+                commission: 76000000,
+                date: '۱۴۰۲/۱۱/۱۵',
+                property: 'آپارتمان ۱۵۰ متری الهیه'
+            },
+            {
+                id: 2,
+                number: 'CON-۱۴۰۲-۰۰۲',
+                title: 'ویلای چالوس',
+                type: 'rent',
+                status: 'active',
+                customer: 'سارا احمدی',
+                owner: 'محمد رضایی',
+                amount: 25000000,
+                commission: 2500000,
+                date: '۱۴۰۲/۱۱/۱۰',
+                property: 'ویلا ۲۰۰ متری چالوس'
+            },
+            {
+                id: 3,
+                number: 'CON-۱۴۰۲-۰۰۳',
+                title: 'مغازه ستارخان',
+                type: 'mortgage',
+                status: 'pending',
+                customer: 'رضا کریمی',
+                owner: 'حسین محمدی',
+                amount: 500000000,
+                commission: 15000000,
+                date: '۱۴۰۲/۱۱/۰۵',
+                property: 'مغازه ۴۰ متری ستارخان'
+            }
+        ];
+        
+        async function loadContracts() {
+            try {
+                const response = await fetch(`${API_URL}/contracts`);
+                if (!response.ok) throw new Error('Network error');
+                allContracts = await response.json();
+                
+                if (allContracts.length === 0) {
+                    allContracts = mockContracts;
+                }
+                
+                updateStats();
+                displayContracts(allContracts);
+                
+            } catch (error) {
+                console.warn('Using mock data:', error);
+                allContracts = mockContracts;
+                updateStats();
+                displayContracts(allContracts);
+            }
+        }
+        
+        function updateStats() {
+            const total = allContracts.length;
+            const active = allContracts.filter(c => c.status === 'active').length;
+            const pending = allContracts.filter(c => c.status === 'pending').length;
+            const totalCommission = allContracts.reduce((sum, c) => sum + (c.commission || 0), 0);
+            
+            document.getElementById('totalContracts').textContent = total;
+            document.getElementById('activeCount').textContent = active;
+            document.getElementById('pendingCount').textContent = pending;
+            document.getElementById('totalCommission').textContent = totalCommission.toLocaleString();
+        }
+        
+        function displayContracts(contracts) {
+            const list = document.getElementById('contractsList');
+            
+            if (contracts.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <span>📭</span>
+                        قراردادی یافت نشد
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            contracts.forEach(c => {
+                const typeText = c.type === 'sale' ? 'خرید/فروش' : c.type === 'rent' ? 'رهن/اجاره' : 'پیش‌فروش';
+                
+                html += `
+                    <div class="contract-card">
+                        <div class="contract-header">
+                            <span class="contract-number">${c.number}</span>
+                            <span class="contract-status ${c.status === 'active' ? 'status-active' : 'status-pending'}">
+                                ${c.status === 'active' ? '✅ فعال' : '⏳ در انتظار'}
+                            </span>
+                        </div>
+                        
+                        <h3 class="contract-title">${c.title}</h3>
+                        
+                        <div class="contract-details">
+                            <div class="detail-item">
+                                <span class="detail-label">مشتری</span>
+                                <span class="detail-value">${c.customer}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">مالک</span>
+                                <span class="detail-value">${c.owner}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">نوع قرارداد</span>
+                                <span class="detail-value">${typeText}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">تاریخ</span>
+                                <span class="detail-value">${c.date}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="contract-footer">
+                            <div class="contract-amount">
+                                ${(c.amount || 0).toLocaleString()} <span>تومان</span>
+                            </div>
+                            <div class="contract-commission">
+                                کمیسیون: ${(c.commission || 0).toLocaleString()} تومان
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            list.innerHTML = html;
+        }
+        
+        function filterContracts(type) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (type === 'all') {
+                displayContracts(allContracts);
+            } else {
+                const filtered = allContracts.filter(c => c.type === type);
+                displayContracts(filtered);
+            }
+        }
+        
+        loadContracts();
+    </script>
+</body>
+</html>

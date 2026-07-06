@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>افزودن مالک جدید</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        body {
+            background: #f5f7fb;
+            padding: 16px;
+        }
+        .app {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e2b5c 0%, #2a3a6e 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+        }
+        .form-container {
+            background: white;
+            border-radius: 30px;
+            padding: 24px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        .required-star {
+            color: #ff4444;
+        }
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            font-size: 15px;
+            font-family: 'Vazirmatn';
+        }
+        .form-control:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        .btn {
+            padding: 16px;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 16px;
+            border-top: 1px solid #f0f0f0;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 25px 25px 0 0;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #999;
+            font-size: 12px;
+            gap: 4px;
+        }
+        .nav-item.active {
+            color: #667eea;
+        }
+        .nav-item span {
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <a href="owners.html" class="back-btn">←</a>
+            <h1>🔑 افزودن مالک جدید</h1>
+            <div style="width: 40px;"></div>
+        </div>
+        
+        <div class="form-container">
+            <form id="ownerForm">
+                <div class="form-group">
+                    <label class="form-label">نام و نام خانوادگی <span class="required-star">*</span></label>
+                    <input type="text" id="ownerName" class="form-control" placeholder="مثال: احمد محمدی" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">شماره تماس <span class="required-star">*</span></label>
+                    <input type="tel" id="ownerPhone" class="form-control" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">کد ملی</label>
+                    <input type="text" id="ownerNationalId" class="form-control" placeholder="۱۲۳۴۵۶۷۸۹۰">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">آدرس</label>
+                    <textarea id="ownerAddress" class="form-control" rows="3" placeholder="آدرس کامل مالک..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">توضیحات</label>
+                    <textarea id="ownerNotes" class="form-control" rows="3" placeholder="توضیحات اضافی..."></textarea>
+                </div>
+                <div id="statusMessage" style="margin-bottom: 12px; font-size: 13px;"></div>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="window.location.href='owners.html'">انصراف</button>
+                    <button type="button" class="btn btn-primary" id="saveOwnerBtn" onclick="saveOwner()">ذخیره مالک</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="bottom-nav">
+            <a href="index.html" class="nav-item"><span>🏠</span><span>خانه</span></a>
+            <a href="properties.html" class="nav-item"><span>🏘️</span><span>ملک‌ها</span></a>
+            <a href="owners.html" class="nav-item active"><span>🔑</span><span>مالکان</span></a>
+            <a href="reports.html" class="nav-item"><span>📊</span><span>گزارشات</span></a>
+            <a href="settings.html" class="nav-item"><span>⚙️</span><span>تنظیمات</span></a>
+        </div>
+    </div>
+    <script>
+        const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'http://localhost:5000/api' : '/api';
+
+        async function saveOwner() {
+            const name = document.getElementById('ownerName').value.trim();
+            const phone = document.getElementById('ownerPhone').value.trim();
+            const statusMsg = document.getElementById('statusMessage');
+            const btn = document.getElementById('saveOwnerBtn');
+
+            if (!name || !phone) {
+                statusMsg.style.color = '#ff4444';
+                statusMsg.textContent = '❌ نام و شماره تماس الزامی است';
+                return;
+            }
+
+            const payload = {
+                name: name,
+                phone: phone,
+                national_id: document.getElementById('ownerNationalId').value.trim(),
+                address: document.getElementById('ownerAddress').value.trim(),
+                notes: document.getElementById('ownerNotes').value.trim()
+            };
+
+            btn.disabled = true;
+            btn.textContent = '⏳ در حال ذخیره...';
+
+            try {
+                const response = await fetch(`${API_URL}/owners`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    statusMsg.style.color = '#0b5e42';
+                    statusMsg.textContent = '✅ مالک با موفقیت ذخیره شد!';
+                    setTimeout(() => window.location.href = 'owners.html', 1000);
+                } else {
+                    throw new Error(result.error || 'خطا در ثبت مالک');
+                }
+            } catch (error) {
+                statusMsg.style.color = '#ff4444';
+                statusMsg.textContent = '❌ ' + error.message;
+                btn.disabled = false;
+                btn.textContent = 'ذخیره مالک';
+            }
+        }
+    </script>
+</body>
+</html>
